@@ -7,12 +7,12 @@ app.post('/api/name', (req, res) => {
   const { instructor, password } = req.body ?? {};
   const secret = process.env.ASSIGNMENT_PASSWORD;
 
-  // Si falta la variable en Render, rechaza todo (si no, undefined === undefined dejaría pasar)
+  // If the env var is missing, reject everything (otherwise undefined === undefined would let a request through)
   if (!secret || instructor !== 'Will' || password !== secret) {
     return res.status(401).type('text').send('Unauthorized');
   }
   res.type('text').send('Cristian Khawam');
 });
 
-// Render pone el puerto en PORT y se encarga del HTTPS; 3000 es para probar en local
-app.listen(process.env.PORT || 3000, () => console.log('Servidor listo'));
+// Render sets PORT and handles HTTPS in front of the app; 3000 is for local testing
+app.listen(process.env.PORT || 3000, () => console.log('Server ready'));

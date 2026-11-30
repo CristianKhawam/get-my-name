@@ -1,4 +1,4 @@
-// Prueba local: node test.js  (arranca el servidor con una contraseña de prueba)
+// Local test: node test.js  (starts the server with a test password)
 const { spawn } = require('node:child_process');
 const assert = require('node:assert');
 
@@ -37,12 +37,12 @@ async function run(env) {
   const r = await run({ ASSIGNMENT_PASSWORD: 'test123' });
   assert.deepStrictEqual(r.ok, { status: 200, text: NAME });
   for (const [k, v] of Object.entries(r)) {
-    if (k !== 'ok') assert.ok(v.status === 401 && !v.text.includes(NAME), `${k} no debe devolver el nombre`);
+    if (k !== 'ok') assert.ok(v.status === 401 && !v.text.includes(NAME), `${k} must not return the name`);
   }
 
-  // Sin la variable configurada, nada devuelve el nombre (ni siquiera sin contraseña)
+  // With no env var set, nothing returns the name (not even a request with no password)
   const noEnv = await run({ ASSIGNMENT_PASSWORD: '' });
-  for (const [k, v] of Object.entries(noEnv)) assert.ok(!v.text.includes(NAME), `sin variable: ${k}`);
+  for (const [k, v] of Object.entries(noEnv)) assert.ok(!v.text.includes(NAME), `no env var: ${k}`);
 
-  console.log('Todas las pruebas pasan');
+  console.log('All tests pass');
 })();
